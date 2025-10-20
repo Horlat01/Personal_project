@@ -10,7 +10,7 @@ def test_txns():
 
         # Copy failed transactions from the last 30 seconds
         insert_query = """
-            INSERT IGNORE INTO gtb_test
+            INSERT IGNORE INTO gtb_testing_bundle_request_logs
             SELECT *
             FROM gtb_bundle_request_logs
             WHERE completed_txn_status = 200
@@ -24,7 +24,7 @@ def test_txns():
         return f" {inserted_count} failed bundle transactions archived (last 30 seconds)."
 
     except mysql.connector.Error as err:
-        return f"❌ Database error: {err}"
+        return f"   Database error: {err}"
 
     finally:
         if conn.is_connected():
